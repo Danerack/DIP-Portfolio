@@ -1,0 +1,707 @@
+:root {
+    --perspective: 300px;
+    --deep-blue: #001f3f;
+    --light-text: #f4f4f4;
+}
+
+body {
+    margin: 0;
+    font-family: 'Roboto', sans-serif;
+    background: var(--deep-blue);
+    color: var(--light-text);
+    font-weight: 300;
+}
+
+.parallax-header {
+    height: 100vh;
+    position: relative;
+    /* Overflow hidden contains child elements like comets */
+    overflow: hidden;
+}
+
+.parallax-layer {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+}
+
+/* Farthest back layer */
+.layer-bg {
+    background: linear-gradient(to bottom, #020111 0%, #192841 100%);
+    z-index: 1;
+}
+
+/* Middle-ground waves */
+.layer-waves-far {
+    background: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3e%3cpath fill='%231c3d5a' fill-opacity='0.7' d='M0,192 Q360,160,720,192 T1440,192 L1440,320 L0,320 Z'%3e%3c/path%3e%3c/svg%3e") bottom repeat-x;
+    background-size: 1440px auto;
+    animation: wave-move 25s linear infinite reverse;
+    z-index: 2;
+    pointer-events: none; /* Allow clicks to pass through the decorative element */
+}
+
+/* Foreground waves */
+.layer-waves-near {
+    background: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3e%3cpath fill='%23001f3f' fill-opacity='1' d='M0,224 Q360,160,720,224 T1440,224 L1440,320 L0,320 Z'%3e%3c/path%3e%3c/svg%3e") bottom repeat-x;
+    background-size: 1440px auto;
+    animation: wave-move 15s linear infinite;
+    z-index: 3;
+    pointer-events: none; /* Allow clicks to pass through the decorative element */
+}
+
+@keyframes wave-move {
+    from { background-position-x: 0; }
+    to { background-position-x: 1440px; }
+}
+
+/* Title layer - this is the base plane */
+.layer-title-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    z-index: 4;
+}
+
+.comet-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* Ensures comets don't interfere with mouse clicks */
+}
+
+.comet {
+    position: absolute;
+    width: 2px;
+    height: 150px;
+    background: linear-gradient(to top, transparent, rgba(255, 255, 255, 0.7));
+    filter: drop-shadow(0 0 6px #ffffff);
+    transform-origin: top center;
+    animation-name: comet-fall;
+    animation-timing-function: ease-in;
+    animation-iteration-count: 1;
+}
+
+@keyframes comet-fall {
+    0% {
+        transform: translate(0, 0) rotate(-45deg);
+        opacity: 0;
+    }
+    15% {
+        opacity: 1; /* Fade in quickly */
+        transform: translate(0, 0) rotate(-45deg); /* Maintain starting position */
+    }
+    100% {
+        transform: translate(100vh, 100vh) rotate(-45deg); /* Move diagonally down and right */
+        opacity: 0; /* Fade out at the end */
+    }
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--light-text);
+    transition: text-shadow 0.5s ease-in-out;
+}
+
+@media (max-width: 768px) {
+    h1 {
+        font-size: 2.5rem; /* Reduce heading size on mobile */
+    }
+}
+.is-glowing {
+    /* A multi-layered shadow creates a softer, more realistic glow */
+    text-shadow: 0 0 8px rgba(244, 244, 244, 0.6),
+                 0 0 16px rgba(244, 244, 244, 0.4),
+                 0 0 24px rgba(244, 244, 244, 0.2);
+}
+
+/* --- About Me Section Styles --- */
+.about-container {
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+}
+
+.about-image-wrapper {
+    flex-shrink: 0; /* Prevents the image from shrinking on smaller flex containers */
+}
+
+.about-image {
+    width: 250px;
+    height: 250px;
+    object-fit: cover; /* Ensures the image covers the area without distortion */
+    border-radius: 50%;
+    border: 4px solid rgba(244, 244, 244, 0.2);
+    transition: box-shadow 0.5s ease-in-out, border-color 0.5s ease-in-out;
+}
+
+.about-text {
+    flex-grow: 1;
+}
+
+/* The glow effect for the image border */
+.about-image.is-glowing {
+    border-color: rgba(244, 244, 244, 0.8);
+    box-shadow: 0 0 15px rgba(244, 244, 244, 0.5),
+                0 0 30px rgba(244, 244, 244, 0.3);
+}
+
+
+/* --- Main Content Styles --- */
+.page-content {
+    /* This is the main content area that scrolls "over" the header */
+    background-color: var(--deep-blue);
+    position: relative;
+    z-index: 2; /* Ensures it's above the parallax layers */
+}
+
+.content-section {
+    padding: 5rem 2rem;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    text-align: center;
+    margin-bottom: 2rem;
+    color: var(--light-text);
+    transition: text-shadow 0.5s ease-in-out;
+}
+
+.about-text h2 {
+    text-align: left; /* Align the "About Me" heading to the left */
+}
+
+p {
+    line-height: 1.8;
+    font-size: 1.1rem;
+    margin-bottom: 1.5rem;
+}
+
+.text-center {
+    text-align: center;
+}
+
+/* --- Navigation Bar Styles --- */
+.main-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 1rem 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    background: rgba(2, 1, 17, 0.4); /* Semi-transparent dark background */
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px); /* For Safari */
+    border-bottom: 1px solid rgba(244, 244, 244, 0.1);
+}
+
+.main-nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 2.5rem;
+}
+
+.main-nav a {
+    color: var(--light-text);
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 0.15em;
+    padding: 0.5rem 0;
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.3s ease;
+}
+
+.main-nav a:hover {
+    border-color: var(--light-text);
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 768px) {
+    .content-section {
+        padding: 3rem 1rem;
+    }
+    h2 {
+        font-size: 2.5rem;
+    }
+    .main-nav ul {
+        gap: 1.5rem;
+    }
+    .main-nav a {
+        font-size: 0.8rem;
+    }
+    .about-container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .about-text h2 {
+        text-align: center; /* Center the heading on mobile */
+    }
+
+    /* Projects Page on Mobile */
+    .projects-list {
+        padding: 1rem;
+    }
+    .project-main {
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+    .project-item:nth-child(even) .project-main {
+        flex-direction: column; /* Ensure it's always column */
+    }
+    .project-image {
+        width: 100%;
+    }
+    .project-description h3 {
+        font-size: 2rem;
+    }
+    .project-gallery img {
+        width: calc(50% - 0.5rem); /* Two columns on tablet */
+    }
+}
+
+/* --- Journey Path Section --- */
+.journey-section {
+    position: relative;
+    padding: 6rem 2rem;
+    background-color: var(--deep-blue);
+    z-index: 2;
+}
+
+.journey-container {
+    position: relative;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.journey-path-svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+#journey-path {
+    stroke: rgba(244, 244, 244, 0.3);
+    stroke-width: 3px;
+    stroke-linecap: round;
+    fill: none;
+    /* stroke-dasharray will be set by JS */
+}
+
+#journey-ball-wrapper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 24px;
+    height: 24px;
+    z-index: 10;
+    will-change: transform; /* Performance optimization */
+    transition: opacity 0.3s ease-in-out;
+}
+
+#journey-ball-wrapper.is-faded {
+    opacity: 0;
+}
+
+#journey-ball {
+    width: 24px;
+    height: 24px;
+    background: var(--light-text);
+    border-radius: 50%;
+    box-shadow: 0 0 15px var(--light-text), 0 0 25px var(--light-text);
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(0.8);
+        opacity: 0.7;
+    }
+}
+
+.milestone {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    width: 50%; /* This should be inside the media query if it's meant to be responsive */
+    margin-bottom: 270px; /* Space between milestones, adjusted to match path */
+    position: relative;
+    z-index: 5;
+}
+
+.milestone a {
+    /* Removes link underline and ensures image border is flush */
+    line-height: 0;
+    display: inline-block;
+}
+
+.milestone:nth-child(even) {
+    margin-left: 50%;
+    flex-direction: row-reverse;
+}
+
+.milestone:last-child {
+    margin-bottom: 0;
+}
+
+.milestone .milestone-image {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    border: 4px solid rgba(244, 244, 244, 0.2);
+    object-fit: cover;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    transition: box-shadow 0.5s ease-in-out, border-color 0.5s ease-in-out;
+}
+
+.milestone-image.is-glowing {
+    border-color: rgba(244, 244, 244, 0.8);
+    box-shadow: 0 0 15px rgba(244, 244, 244, 0.5),
+                0 0 30px rgba(244, 244, 244, 0.3);
+}
+
+.milestone-content {
+    background: rgba(28, 61, 90, 0.5);
+    padding: 1.5rem;
+    border-radius: 8px;
+    backdrop-filter: blur(5px);
+}
+
+.milestone:nth-child(even) .milestone-content {
+    text-align: right;
+}
+
+.milestone h3 {
+    font-family: 'Playfair Display', serif;
+    margin: 0 0 0.5rem 0;
+    font-size: 1.75rem;
+}
+
+.milestone p {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+/* Larger styles for desktop */
+@media (min-width: 1200px) {
+    .content-section {
+        max-width: 960px; /* Widen the content area */
+        padding: 6rem 2rem;
+    }
+
+    h2 {
+        font-size: 3.5rem; /* Increase heading size */
+    }
+
+    p {
+        font-size: 1.2rem; /* Increase paragraph text size */
+    }
+
+    .journey-container {
+        max-width: 1100px;
+    }
+
+    .milestone {
+        gap: 2.5rem;
+        margin-bottom: 280px; /* Increased margin to match new, larger path */
+    }
+
+    .milestone .milestone-image {
+        width: 220px;
+        height: 220px;
+    }
+
+    .milestone h3 {
+        font-size: 2.2rem;
+    }
+    .milestone p {
+        font-size: 1.15rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .journey-section {
+        padding: 4rem 1rem;
+    }
+    .journey-path-svg,
+    #journey-ball-wrapper {
+        display: none; /* Hide complex animation on mobile */
+    }
+    .journey-container::before { /* Add a simple vertical line */
+        content: '';
+        position: absolute;
+        left: 20px;
+        top: 0;
+        bottom: 0;
+        width: 3px;
+        background-color: rgba(244, 244, 244, 0.2);
+        z-index: 1;
+    }
+    .milestone {
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start; /* Align items to the left */
+        margin-bottom: 4rem;
+        padding-left: 50px; /* Space out from the vertical line */
+        box-sizing: border-box;
+    }
+    .milestone:nth-child(even) {
+        margin-left: 0; /* Reset alternating margin */
+        flex-direction: column; /* Ensure it's column */
+    }
+    .milestone .milestone-image {
+        width: 120px; /* Smaller images for mobile */
+        height: 120px;
+        margin-bottom: 1rem;
+    }
+}
+
+/* --- Projects Page Styles --- */
+.projects-list {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+.project-item {
+    margin-bottom: 6rem;
+}
+
+.project-main {
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+    margin-bottom: 1.5rem;
+}
+
+.project-item:nth-child(even) .project-main {
+    flex-direction: row-reverse;
+}
+
+.project-image {
+    width: 45%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    flex-shrink: 0;
+}
+
+.project-description {
+    flex-grow: 1;
+}
+
+.project-description h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    transition: text-shadow 0.5s ease-in-out;
+}
+
+.project-details {
+    text-align: center;
+}
+
+.toggle-gallery-btn {
+    background: transparent;
+    border: 1px solid rgba(244, 244, 244, 0.5);
+    color: rgba(244, 244, 244, 0.8);
+    padding: 0.75rem 1.5rem;
+    font-family: 'Roboto', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
+    border-radius: 4px;
+}
+
+.toggle-gallery-btn:hover {
+    background-color: var(--light-text);
+    color: var(--deep-blue);
+}
+
+.project-gallery {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.7s ease-in-out, padding-top 0.7s ease-in-out;
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding-top: 0; /* No padding when closed */
+}
+
+.project-gallery.is-open {
+    max-height: 1000px; /* A large enough value to show all images */
+    padding-top: 2rem; /* Add padding when open */
+}
+
+.project-gallery img {
+    width: calc(33.333% - 1rem); /* Three images per row, accounting for gap */
+    border-radius: 4px;
+}
+
+/* --- Achievements Page Styles --- */
+.achievements-grid-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem 6rem 2rem; /* Add padding to the bottom */
+}
+
+.achievements-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+}
+
+.achievement-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    aspect-ratio: 1 / 1; /* Makes the items perfectly square */
+}
+
+.achievement-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.achievement-item:hover img {
+    transform: scale(1.1);
+}
+
+.achievement-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(2, 1, 17, 0.8);
+    backdrop-filter: blur(4px);
+    color: var(--light-text);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 1.5rem;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    box-sizing: border-box; /* Ensures padding is included in the element's total width and height */
+}
+
+.achievement-item:hover .achievement-overlay {
+    opacity: 1;
+}
+
+.achievement-overlay h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    margin: 0 0 0.5rem 0;
+}
+
+.achievement-overlay p {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin: 0;
+}
+
+/* Responsive adjustments for achievements grid */
+@media (max-width: 900px) {
+    .achievements-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .achievements-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Projects gallery to single column on small phones */
+    .project-gallery img {
+        width: 100%;
+    }
+
+    /* Journey line adjustment for small phones */
+    .milestone {
+        padding-left: 40px;
+    }
+}
+
+/* --- Footer Styles --- */
+.site-footer {
+    background-color: #020111; /* The darker gradient start color from the header */
+    padding: 3rem 2rem;
+    text-align: center;
+    border-top: 1px solid rgba(244, 244, 244, 0.1);
+    position: relative;
+    z-index: 5;
+}
+
+.footer-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.social-links {
+    margin-bottom: 1.5rem;
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+}
+
+.social-links a {
+    color: var(--light-text);
+    text-decoration: none;
+    border: 1px solid rgba(244, 244, 244, 0.3);
+    width: 45px;
+    height: 45px;
+    line-height: 45px; /* Vertically center text */
+    border-radius: 50%;
+    display: inline-block;
+    transition: background-color 0.3s, border-color 0.3s, transform 0.3s;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+}
+
+.social-links a:hover {
+    background-color: var(--light-text);
+    color: var(--deep-blue);
+    border-color: var(--light-text);
+    transform: translateY(-3px);
+}
+
+.copyright-text {
+    font-size: 0.9rem;
+    color: rgba(244, 244, 244, 0.6);
+    margin: 0;
+}

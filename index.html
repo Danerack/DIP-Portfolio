@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dhikshen's DIP Journey</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto:wght@300&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="main-nav">
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="project.html">Projects</a></li>
+            <li><a href="achievements.html">Achievements</a></li>
+        </ul>
+    </nav>
+
+    <header id="home" class="parallax-header">
+        <div class="parallax-layer layer-bg"></div>
+        <div class="parallax-layer layer-title-container">
+            <div class="comet-container"></div>
+            <h1>Dhikshen's DIP journey</h1>
+        </div>
+        <!-- Waves are moved back inside the header -->
+        <div class="parallax-layer layer-waves-far"></div>
+        <div class="parallax-layer layer-waves-near"></div>
+    </header>
+
+    <main class="page-content">
+        <section class="content-section">
+            <h2>The Adventure Begins</h2>
+            <p>I’m Dhikshen — designer by day, programmer by night, and baker whenever there’s free time.
+This portfolio is where I keep all the digital dishes I’ve cooked up — from games to graphics to glitchy prototypes. Some are spicy, some are sweet, all are proudly made from scratch.</p>
+            <p class="text-center"><b>Bon appétit!</b></p>
+        </section>
+        <section id="about" class="content-section">
+            <div class="about-container">
+                <div class="about-image-wrapper">
+                    <img src="Dhikshen.png" alt="A portrait of Dhikshen" class="about-image">
+                </div>
+                <div class="about-text">
+                    <h2>About Me</h2>
+                    <p>Hi, I’m a student and aspiring designer with a strong foundation in drawing, programming, and the culinary arts. With a creative mindset and an eye for detail, I enjoy merging logic and aesthetics to create engaging designs, whether digital or physical. Passionate about learning and always exploring new skills, I strive to bring thoughtful, well-crafted ideas to life.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="journey" class="journey-section">
+            <h2>My Journey</h2>
+            <div class="journey-container">
+                <!-- The SVG path that the ball will follow -->
+                <svg class="journey-path-svg" preserveAspectRatio="none" viewBox="0 0 1100 2720">
+                    <path id="journey-path" d="M 110 110 C 110 360, 990 360, 990 610 C 990 860, 110 860, 110 1110 C 110 1360, 990 1360, 990 1610 C 990 1860, 110 1860, 110 2110 C 110 2360, 990 2360, 990 2610" fill="none"/>
+                </svg>
+
+                <!-- The pulsating ball that follows the path -->
+                <div id="journey-ball-wrapper">
+                    <div id="journey-ball"></div>
+                </div>
+
+                <!-- The milestones -->
+                <div class="milestone">
+                    <a href="project.html">
+                        <img src="pictures/p1-1.png" alt="First Steps with Scratch animations" class="milestone-image">
+                    </a>
+                    <div class="milestone-content">
+                        <h3>First Steps</h3>
+                        <p>Starting of with small steps with Scratch animations</p>
+                    </div>
+                </div>
+                <div class="milestone">
+                    <a href="project.html">
+                        <img src="pictures/p2-1.png" alt="Game making using Scratch" class="milestone-image">
+                    </a>
+                    <div class="milestone-content">
+                        <h3>Further In</h3>
+                        <p>Learning the ropes of game making using Scratch</p>
+                    </div>
+                </div>
+                <div class="milestone">
+                    <a href="project.html">
+                        <img src="pictures/p3-1.png" alt="Learning HTML, CSS and JS" class="milestone-image">
+                    </a>
+                    <div class="milestone-content">
+                        <h3>Another World</h3>
+                        <p>Into the realm of HTML, CSS and Js</p>
+                    </div>
+                </div>
+                <div class="milestone">
+                    <a href="project.html">
+                        <img src="pictures/p4-1.png" alt="Learning PHP and SQL" class="milestone-image">
+                    </a>
+                    <div class="milestone-content">
+                        <h3>Getting a grasp</h3>
+                        <p>Strenghtening the core web development and starting php and sql</p>
+                    </div>
+                </div>
+                <div class="milestone">
+                    <a href="project.html">
+                        <img src="pictures/p5-1.png" alt="Making JavaScript Games" class="milestone-image">
+                    </a>
+                    <div class="milestone-content">
+                        <h3>Even More</h3>
+                        <p>Making Js Games</p>
+                    </div>
+                </div>
+                <div class="milestone">
+                    <a href="project.html">
+                        <img src="pictures/p6-1.png" alt="Diving into Unity" class="milestone-image">
+                    </a>
+                    <div class="milestone-content">
+                        <h3>Another Realm</h3>
+                        <p>Diving into the dimension of Unity</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="social-links">
+                <!-- Replace # with your actual links -->
+                <a href="https://www.youtube.com/@Danerack" aria-label="LinkedIn">YT</a>
+                <a href="https://github.com/Danerack" aria-label="GitHub">GH</a>
+                <a href="dhikshen3911@gmail.com" aria-label="Email">EM</a>
+            </div>
+            <p class="copyright-text">&copy; 2025 Dhikshen. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
